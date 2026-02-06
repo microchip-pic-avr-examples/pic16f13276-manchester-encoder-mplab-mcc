@@ -10,11 +10,11 @@
 
 # Manchester Encoder With Configurable Bitrate Based on CLB Using the PIC16F13276 Microcontroller With MCC Melody
 
-The repository contains a Manchester Encoder hardware implementation using the Configurable Logic Block (CLB). It uses other peripherals to support the CLB including Timers (TMR0) and Universal Asynchronous Receiver Transmitter (UART) peripherals.
+The repository contains a Manchester Encoder hardware implementation which uses the Configurable Logic Block (CLB). Other peripherals are also used to support the CLB, including Timers (TMR0) and the Universal Asynchronous Receiver Transmitter (UART).
 
 The CLB peripheral is a collection of logic elements that can be programmed to perform a wide variety of digital logic functions. The logic function may be completely combinatorial, sequential or a combination of the two, enabling users to incorporate hardware-based custom logic into their applications.
 
-The Manchester code combines data and clock into a single signal, where one clock cycle is a Manchester bit period with a transition always occurring in the middle of it. Logic `0` is represented by a falling edge (HIGH to LOW transition) in the middle of the bit period, and logic `1` is represented by a rising edge (LOW to HIGH transition) in the middle of the bit period.
+The Manchester code combines data and clock into a single signal, where one clock cycle is a Manchester bit period with a transition always occurring in the middle of it. Logic ‘`0`’ is represented by a falling edge (HIGH to LOW transition) in the middle of the bit period, and logic ‘`1`’ is represented by a rising edge (LOW to HIGH transition) in the middle of the bit period.
 
 <br><img src="images/manchester_waveform.png" width="600">
 
@@ -46,7 +46,7 @@ To program the Curiosity Nano board with this MPLAB X project, follow the steps 
 
 ## Concept
 
-This project is a CIP implementation of a Manchester encoder with configurable bitrate. The CPU usage is limited as the encoding process is mostly performed by the CLB and the TMR0 peripherals, and only a small number of CPU cycles are needed to pass the input data to the encoder. The raw data is received via serial communication, encoded using the circuit composed into the CLB peripheral mentioned above and sent through a single data wire. The CLB circuit is captured in the figure below:
+This project is a Core Independent Peripheral (CIP) implementation of a Manchester Encoder with configurable bitrate. The CPU usage is limited as the encoding process is mostly performed by the CLB and the Timer0 (TMR0) peripherals, and only a small number of CPU cycles are needed to pass the input data to the encoder. The raw data is received via serial communication, encoded using the circuit composed into the CLB peripheral mentioned above and sent through a single data wire. The CLB circuit is captured in the figure below:
 
 <br><img src="images/clb_encoder_circuit.PNG" width="1000">
 
@@ -133,7 +133,7 @@ The following peripheral and clock configurations are set up using the MPLAB Cod
 
 ## Demo
 
-In the demo, the data frames received via CDC UART are transmitted as a Manchester-encoded data stream on the RD2 pin. The data frames have to always end with ```0x0A```, ```0x0D```. 
+In the demo, the data frames received via the UART are transmitted as a Manchester-encoded data stream on the RD2 pin. The data frames have to always end with ```0x0A```, ```0x0D```.
 
 If the UART does not receive any character for 0.5s, the ```PIC16F13276 CLB Manchester Encoder-Decoder\r\n``` message is transmitted via the RD2 pin (Manchester-encoded). The output of the encoder can be visualized using a logic analyzer.
 
@@ -172,7 +172,7 @@ This chapter demonstrates how to use the MPLAB X IDE to program a PIC® device w
 5.  Select PICxxxxx Curiosity Nano in the Connected Hardware Tool section of the project settings:
     <br>Right click the project and click Properties.
     <br>Click the arrow under the Connected Hardware Tool.
-    <br>Select PICxxxxx Curiosity Nano by clicking on the SN.
+    <br>Select PICxxxxx Curiosity Nano by clicking the SN.
     <br>Click **Apply** and then **OK**.
     <br><img src="images/Program_Tool_Selection.png" width="600">
 
